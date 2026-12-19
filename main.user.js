@@ -15,7 +15,7 @@
 const Settings = {
   Language: "zh",   // "zh" | "en"
   ScanDelay: 2000,  // (unit: ms)
-  ShowDomain: true, // Hide domains in collapsed text when false (streamer mode)
+  ShowDomain: false, // Hide domains in collapsed text when false (streamer mode)
 
   Actions: {
     Highlight: true,
