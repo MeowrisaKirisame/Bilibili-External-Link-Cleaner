@@ -4,6 +4,12 @@
 
 一个轻量级 Tampermonkey 油猴脚本，用于识别并折叠包含非白名单外链的 B 站评论及楼中楼回复。
 
+## 安装
+
+1. 在浏览器中安装 [Tampermonkey](https://www.tampermonkey.net/)。
+2. 前往 [Greasy Fork](https://greasyfork.org/zh-CN/scripts/611863-bilibili-external-link-cleaner) 一键安装（或手动打开 `main.user.js` 的 Raw 链接安装）。
+3. 刷新任意 `https://www.bilibili.com/video*` 页面即可生效。
+
 ### 预览
 
 折叠状态（`ShowDomain: false`）：
@@ -13,12 +19,6 @@
 展开状态（点击可随时展开/收起）：
 
 ![展开效果](./Preview-1.png)
-
-### 安装
-
-1. 在浏览器中安装 [Tampermonkey](https://www.tampermonkey.net/)。
-2. 前往 [Greasy Fork](https://greasyfork.org/zh-CN/scripts/611863-bilibili-external-link-cleaner) 一键安装（或手动打开 `main.user.js` 的 Raw 链接安装）。
-3. 刷新任意 `https://www.bilibili.com/video*` 页面即可生效。
 
 ### 配置
 
