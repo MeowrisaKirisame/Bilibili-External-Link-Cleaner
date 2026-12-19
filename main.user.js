@@ -1,9 +1,11 @@
 // ==UserScript==
 // @name              Bilibili External Link Cleaner
 // @name:zh-CN        B站评论外链清理
+// @namespace         https://github.com/MeowrisaKirisame/Bilibili-External-Link-Cleaner
 // @version           0.5
 // @description       Detect and collapse Bilibili comments containing external links
 // @description:zh-CN 识别并折叠包含非白名单外链的B站评论
+// @license           MIT
 // @match             https://www.bilibili.com/video*
 // @grant             none
 // ==/UserScript==
