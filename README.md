@@ -17,8 +17,8 @@ Expanded (click to show/hide):
 ### Install
 
 1. Install [Tampermonkey](https://www.tampermonkey.net/) in your browser.
-2. Create a new script and paste the contents of `main.user.js` (or open the raw `.user.js` link directly).
-3. Save and refresh any `https://www.bilibili.com/video*` page.
+2. Install directly from [Greasy Fork](https://greasyfork.org/en/scripts/611863-bilibili-external-link-cleaner) (or open the raw `main.user.js` link manually).
+3. Refresh any `https://www.bilibili.com/video*` page.
 
 ### Configuration
 
