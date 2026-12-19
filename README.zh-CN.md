@@ -4,6 +4,16 @@
 
 一个轻量级 Tampermonkey 油猴脚本，用于识别并折叠包含非白名单外链的 B 站评论及楼中楼回复。
 
+### 预览
+
+折叠状态（`ShowDomain: false`）：
+
+![折叠效果](./Preview-2.png)
+
+展开状态（点击可随时展开/收起）：
+
+![展开效果](./Preview-1.png)
+
 ### 安装
 
 1. 在浏览器中安装 [Tampermonkey](https://www.tampermonkey.net/)。
