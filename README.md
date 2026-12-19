@@ -4,6 +4,12 @@ English | [简体中文](README.zh-CN.md)
 
 A lightweight Tampermonkey userscript that detects and collapses Bilibili comments (and nested replies) containing non-whitelisted external links.
 
+## Install
+
+1. Install [Tampermonkey](https://www.tampermonkey.net/) in your browser.
+2. Install directly from [Greasy Fork](https://greasyfork.org/en/scripts/611863-bilibili-external-link-cleaner) (or open the raw `main.user.js` link manually).
+3. Refresh any `https://www.bilibili.com/video*` page.
+
 ### Preview
 
 Collapsed (`ShowDomain: false`):
@@ -13,12 +19,6 @@ Collapsed (`ShowDomain: false`):
 Expanded (click to show/hide):
 
 ![Expanded comment](./Preview-1.png)
-
-### Install
-
-1. Install [Tampermonkey](https://www.tampermonkey.net/) in your browser.
-2. Install directly from [Greasy Fork](https://greasyfork.org/en/scripts/611863-bilibili-external-link-cleaner) (or open the raw `main.user.js` link manually).
-3. Refresh any `https://www.bilibili.com/video*` page.
 
 ### Configuration
 
