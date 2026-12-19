@@ -17,8 +17,8 @@
 ### 安装
 
 1. 在浏览器中安装 [Tampermonkey](https://www.tampermonkey.net/)。
-2. 新建脚本并粘贴 `main.user.js` 的内容（或直接打开 `.user.js` 的 Raw 链接安装）。
-3. 保存后刷新任意 `https://www.bilibili.com/video*` 页面即可生效。
+2. 前往 [Greasy Fork](https://greasyfork.org/zh-CN/scripts/611863-bilibili-external-link-cleaner) 一键安装（或手动打开 `main.user.js` 的 Raw 链接安装）。
+3. 刷新任意 `https://www.bilibili.com/video*` 页面即可生效。
 
 ### 配置
 
