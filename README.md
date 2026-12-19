@@ -10,30 +10,41 @@ A lightweight Tampermonkey userscript that detects and collapses Bilibili commen
 2. Install directly from [Greasy Fork](https://greasyfork.org/en/scripts/611863-bilibili-external-link-cleaner) (or open the raw `main.user.js` link manually).
 3. Refresh any `https://www.bilibili.com/video*` page.
 
-### Preview
+## Preview
 
-Collapsed (`ShowDomain: false`):
+<details open>
+<summary>Collapsed (<code>ShowDomain: false</code>)</summary>
 
 ![Collapsed comments](./Preview-2.png)
 
-Expanded (click to show/hide):
+</details>
+
+<details open>
+<summary>Expanded (click to toggle)</summary>
 
 ![Expanded comment](./Preview-1.png)
 
-### Configuration
+</details>
 
-You can customize the behavior by editing the `Settings` object at the top of `main.user.js`:
+## Configuration
+
+Edit the `Settings` object at the top of `main.user.js` to customize the behavior:
 
 ```javascript
 const Settings = {
   Language: "zh",   // "zh" | "en"
   ScanDelay: 2000,  // Scan interval in ms
-  ShowDomain: true, // Set false to hide domain names in collapsed text (streamer mode)
+  ShowDomain: true, // Hide domains in collapsed text when false (streamer mode)
+
+  Actions: {
+    Highlight: true, // Turn flagged usernames red
+    Hide: true,      // Collapse flagged comments with a click-to-toggle bar
+  },
 
   WhitelistDomains: [
     "bilibili.com",
     "b23.tv",
-    // Add trusted domains here (e.g. "github.com")
+    // Official Bilibili domains are included by default; add more here
   ],
 
   IgnoredExtensions: [
@@ -41,20 +52,15 @@ const Settings = {
     "json", "md", "txt", "log", "html", "css",
     "png", "jpg", "jpeg", "gif", "mp4", "zip", "exe",
   ],
-
-  Actions: {
-    Highlight: true, // Turn flagged usernames red
-    Hide: true,      // Collapse flagged comments with a click-to-toggle bar
-  },
 }
 ```
 
-### Options Explained
-
-- `Language`: UI text language (`"zh"` or `"en"`).
-- `ScanDelay`: How often (in milliseconds) the script scans newly loaded comments.
-- `ShowDomain`: Shows the detected domain in the collapsed bar when `true`; hides it when `false`.
-- `WhitelistDomains`: Domains (and their subdomains) that will not be flagged. Official Bilibili domains are included by default.
-- `IgnoredExtensions`: Common file extensions ignored so filenames like `node.js` or `console.log` are not treated as links.
-- `Actions.Highlight`: Highlights the commenter's username in red.
-- `Actions.Hide`: Collapses the comment (and its replies) into a clickable bar to show or hide it anytime.
+| Option | Default | Description |
+| --- | --- | --- |
+| `Language` | `"zh"` | UI text language (`"zh"` or `"en"`). |
+| `ScanDelay` | `2000` | Interval in milliseconds to scan newly loaded comments. |
+| `ShowDomain` | `true` | Shows the detected domain in the collapsed bar; set `false` for streamer mode. |
+| `Actions.Highlight` | `true` | Highlights the commenter's username in red. |
+| `Actions.Hide` | `true` | Collapses the comment (and its replies) into a clickable toggle bar. |
+| `WhitelistDomains` | Official Bilibili domains | Domains (and subdomains) that are never flagged. |
+| `IgnoredExtensions` | Common file extensions | Prevents filenames like `node.js` or `console.log` from being treated as links. |
