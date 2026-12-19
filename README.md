@@ -4,6 +4,16 @@ English | [简体中文](README.zh-CN.md)
 
 A lightweight Tampermonkey userscript that detects and collapses Bilibili comments (and nested replies) containing non-whitelisted external links.
 
+### Preview
+
+Collapsed (`ShowDomain: false`):
+
+![Collapsed comments](./Preview-2.png)
+
+Expanded (click to show/hide):
+
+![Expanded comment](./Preview-1.png)
+
 ### Install
 
 1. Install [Tampermonkey](https://www.tampermonkey.net/) in your browser.
