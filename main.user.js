@@ -2,12 +2,14 @@
 // @name              Bilibili External Link Cleaner
 // @name:zh-CN        B站评论外链清理
 // @namespace         https://github.com/MeowrisaKirisame/Bilibili-External-Link-Cleaner
-// @version           0.5
+// @version           0.6
 // @description       Detect and collapse Bilibili comments containing external links
 // @description:zh-CN 识别并折叠包含非白名单外链的B站评论
 // @license           MIT
 // @match             https://www.bilibili.com/video*
 // @grant             none
+// @downloadURL https://update.greasyfork.org/scripts/611863/Bilibili%20External%20Link%20Cleaner.user.js
+// @updateURL https://update.greasyfork.org/scripts/611863/Bilibili%20External%20Link%20Cleaner.meta.js
 // ==/UserScript==
 
 // Configurations
@@ -19,7 +21,7 @@ const Settings = {
 
   Actions: {
     Highlight: true,
-    Hide: true,
+    Hide: false,
   },
 
   WhitelistDomains: [
@@ -120,8 +122,18 @@ const Comments = { // Functions => Comments
     return Settings.IgnoredExtensions.includes(Ext)
   },
 
+  NormalizeText: function (Text) {
+    return Text
+      .normalize("NFKC")
+      .toLowerCase()
+      .replace(/[\u200b-\u200d\ufeff]/g, "")
+      .replace(/[ \t]*[\[(【][ \t]*(?:\.|。|·|•|・|․|点|dot)[ \t]*[\])】][ \t]*/g, ".")
+      .replace(/[ \t]*(?:[。·•・․]|点)[ \t]*/g, ".")
+      .replace(/[ \t]+\.[ \t]+/g, ".")
+  },
+
   FindExternalHost: function (Text) {
-    const Normalized = Text.toLowerCase().replace(/\s*点\s*/g, ".")
+    const Normalized = Comments.NormalizeText(Text)
     const FullUrlPattern = /https?:\/\/([^\s/?#:]+)/gi
     const DomainPattern = /([a-z0-9-]+(?:\.[a-z0-9-]+)*\.[a-z]{2,})\b/g
 
@@ -213,12 +225,12 @@ const Comments = { // Functions => Comments
   ScanOne: function (Element, IsReply) {
     if (!Element) return
     if (Element.dataset.checked === "true") return
-    Element.dataset.checked = "true"
 
     const RichText = Element.shadowRoot?.querySelector("bili-rich-text")
     const Text = RichText?.shadowRoot?.querySelector("#contents")?.textContent
     if (!Text) return
 
+    Element.dataset.checked = "true"
     Comments.DetectAds(Element, Text, IsReply)
   },
 
