@@ -2,14 +2,14 @@
 // @name              Bilibili External Link Cleaner
 // @name:zh-CN        B站评论外链清理
 // @namespace         https://github.com/MeowrisaKirisame/Bilibili-External-Link-Cleaner
-// @version           0.6
+// @version           0.7
 // @description       Detect and collapse Bilibili comments containing external links
 // @description:zh-CN 识别并折叠包含非白名单外链的B站评论
 // @license           MIT
 // @match             https://www.bilibili.com/video*
 // @grant             none
-// @downloadURL https://update.greasyfork.org/scripts/611863/Bilibili%20External%20Link%20Cleaner.user.js
-// @updateURL https://update.greasyfork.org/scripts/611863/Bilibili%20External%20Link%20Cleaner.meta.js
+// @downloadURL       https://update.greasyfork.org/scripts/611863/Bilibili%20External%20Link%20Cleaner.user.js
+// @updateURL         https://update.greasyfork.org/scripts/611863/Bilibili%20External%20Link%20Cleaner.meta.js
 // ==/UserScript==
 
 // Configurations
@@ -125,24 +125,35 @@ const Comments = { // Functions => Comments
   NormalizeText: function (Text) {
     return Text
       .normalize("NFKC")
-      .toLowerCase()
       .replace(/[\u200b-\u200d\ufeff]/g, "")
-      .replace(/[ \t]*[\[(【][ \t]*(?:\.|。|·|•|・|․|点|dot)[ \t]*[\])】][ \t]*/g, ".")
-      .replace(/[ \t]*(?:[。·•・․]|点)[ \t]*/g, ".")
-      .replace(/[ \t]+\.[ \t]+/g, ".")
   },
 
   FindExternalHost: function (Text) {
-    const Normalized = Comments.NormalizeText(Text)
-    const FullUrlPattern = /https?:\/\/([^\s/?#:]+)/gi
-    const DomainPattern = /([a-z0-9-]+(?:\.[a-z0-9-]+)*\.[a-z]{2,})\b/g
+    const CleanText = Comments.NormalizeText(Text)
+    const FullUrlPattern = /https?:\/\/([a-z0-9-]+(?:\.[a-z0-9-]+)+)/gi
+    const SepPattern = String.raw`(?:\.|[ \t]*[\[(【][ \t]*(?:\.|。|·|•|・|․|点|dot)[ \t]*[\])】][ \t]*|[ \t]*(?:[。·•・․]|点)[ \t]*|[ \t]+\.[ \t]+)`
+    const ObfuscatedDomainPattern = new RegExp(
+      `(?<![A-Za-z0-9_-])(?<![A-Za-z0-9]\\.)((?:[a-z0-9-]+${SepPattern}){2,}[a-z]{2,})(?![A-Za-z0-9-])(?!\\.[A-Za-z0-9])`,
+      "g"
+    )
+    const StandardDomainPattern = /(?<![A-Za-z0-9_-])(?<![A-Za-z0-9]\.)([a-z0-9-]+(?:\.[a-z0-9-]+)*\.[a-z]{2,})(?![A-Za-z0-9-])(?!\.[A-Za-z0-9])/g
+    const SepRegex = new RegExp(SepPattern, "g")
 
-    for (const Match of Normalized.matchAll(FullUrlPattern)) {
-      const Host = Match[1]
+    for (const Match of CleanText.matchAll(FullUrlPattern)) {
+      const Host = Match[1].toLowerCase()
       if (!Comments.IsWhitelistedHost(Host)) return Host
     }
 
-    for (const Match of Normalized.matchAll(DomainPattern)) {
+    const TextWithoutUrls = CleanText.replace(/https?:\/\/[a-z0-9.-]+(?::\d+)?(?:[/?#][^\s\u4e00-\u9fa5]*)?/gi, " ")
+    let RemainingText = TextWithoutUrls
+
+    for (const Match of TextWithoutUrls.matchAll(ObfuscatedDomainPattern)) {
+      const Host = Match[1].replace(SepRegex, ".")
+      if (!Comments.IsIgnoredExtension(Host) && !Comments.IsWhitelistedHost(Host)) return Host
+      RemainingText = RemainingText.slice(0, Match.index) + " ".repeat(Match[0].length) + RemainingText.slice(Match.index + Match[0].length)
+    }
+
+    for (const Match of RemainingText.matchAll(StandardDomainPattern)) {
       const Host = Match[1]
       if (Comments.IsIgnoredExtension(Host)) continue
       if (!Comments.IsWhitelistedHost(Host)) return Host
